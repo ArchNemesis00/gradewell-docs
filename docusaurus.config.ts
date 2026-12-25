@@ -1,6 +1,7 @@
 import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
+import type * as OpenApiPlugin from 'docusaurus-plugin-openapi-docs';
 
 const owner = 'ArchNemesis00';
 const repo = 'gradewell-docs';
@@ -36,7 +37,12 @@ const config: Config = {
         docs: {
           routeBasePath: '/',
           sidebarPath: './sidebars.ts',
-          editUrl: `${repoUrl}/edit/main/`,
+          docItemComponent: '@theme/ApiItem',
+          // API pages are generated, so their edit link opens the OpenAPI file.
+          editUrl: ({docPath}) =>
+            docPath.startsWith('api/')
+              ? `${repoUrl}/edit/main/openapi/gradewell.yaml`
+              : `${repoUrl}/edit/main/docs/${docPath}`,
         },
         blog: false,
         theme: {customCss: './src/css/custom.css'},
@@ -44,7 +50,29 @@ const config: Config = {
     ],
   ],
 
+  plugins: [
+    'docusaurus-plugin-sass',
+    [
+      'docusaurus-plugin-openapi-docs',
+      {
+        id: 'api',
+        docsPluginId: 'classic',
+        config: {
+          gradewell: {
+            specPath: 'openapi/gradewell.yaml',
+            outputDir: 'docs/api',
+            // The server doesn't exist, so readers can't send requests from the page.
+            hideSendButton: true,
+            apiLayout: 'modern',
+            sidebarOptions: {groupPathsBy: 'tag', categoryLinkSource: 'tag'},
+          } satisfies OpenApiPlugin.Options,
+        },
+      },
+    ],
+  ],
+
   themes: [
+    'docusaurus-theme-openapi-docs',
     [
       '@easyops-cn/docusaurus-search-local',
       {hashed: true, indexBlog: false, docsRouteBasePath: '/'},
@@ -64,6 +92,7 @@ const config: Config = {
       logo: {alt: '', src: 'img/logo.svg'},
       items: [
         {type: 'docSidebar', sidebarId: 'docs', position: 'left', label: 'Docs'},
+        {type: 'docSidebar', sidebarId: 'api', position: 'left', label: 'API reference'},
         {href: repoUrl, position: 'right', label: 'GitHub'},
       ],
     },
@@ -76,6 +105,11 @@ const config: Config = {
       darkTheme: prismThemes.dracula,
       additionalLanguages: ['bash', 'json'],
     },
+    languageTabs: [
+      {highlight: 'bash', language: 'curl', logoClass: 'curl'},
+      {highlight: 'python', language: 'python', logoClass: 'python', variant: 'requests'},
+      {highlight: 'javascript', language: 'javascript', logoClass: 'javascript', variant: 'fetch'},
+    ],
   } satisfies Preset.ThemeConfig,
 };
 

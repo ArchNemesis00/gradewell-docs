@@ -14,7 +14,7 @@ npm start
 ```
 
 The site opens at <http://localhost:3000/gradewell-docs/>, and most changes appear when you save a
-file.
+file. After you change the OpenAPI file, restart the server.
 
 ## Make a change
 
@@ -29,6 +29,7 @@ file.
 | To change | Edit |
 | --- | --- |
 | A guide or reference page | `docs/` |
+| An API reference page | `openapi/gradewell.yaml`. The pages in `docs/api/` are generated, and Git ignores them |
 | The navigation | `sidebars.ts` |
 | A style rule | `.vale/styles/Gradewell/` |
 
@@ -38,6 +39,7 @@ file.
 | --- | --- |
 | `npm run lint:prose` | Wording that breaks the style guide |
 | `npm run lint:markdown` | Formatting mistakes in Markdown files |
+| `npm run lint:api` | Mistakes in the OpenAPI file, such as examples that don't match their schema |
 | `npm run build` | Broken links and pages that can't be built |
 
 ## Style

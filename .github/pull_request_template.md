@@ -9,3 +9,4 @@
 ## Checklist
 
 - [ ] I ran `npm run check`
+- [ ] API changes are in `openapi/gradewell.yaml`
