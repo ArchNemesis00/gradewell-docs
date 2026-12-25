@@ -12,6 +12,8 @@ npm ci
 npm start
 ```
 
+To run all checks, see [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Use of AI
 
 This project was built with Claude Code, an AI coding tool, which wrote the first version of the
