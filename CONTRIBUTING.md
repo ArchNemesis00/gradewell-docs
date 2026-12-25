@@ -4,12 +4,13 @@ All changes go through a pull request, including small corrections.
 
 ## Set up the project
 
-You need Git and [Node.js](https://nodejs.org/) 22.19 or later.
+You need Git, [Node.js](https://nodejs.org/) 22.19 or later, and Python 3.10 or later.
 
 ```bash
 git clone https://github.com/ArchNemesis00/gradewell-docs.git
 cd gradewell-docs
 npm ci
+pip install -r examples/requirements.txt
 npm start
 ```
 
@@ -30,6 +31,7 @@ file. After you change the OpenAPI file, restart the server.
 | --- | --- |
 | A guide or reference page | `docs/` |
 | An API reference page | `openapi/gradewell.yaml`. The pages in `docs/api/` are generated, and Git ignores them |
+| A code example | `examples/`. Pages import their code from there |
 | The navigation | `sidebars.ts` |
 | A style rule | `.vale/styles/Gradewell/` |
 
@@ -40,6 +42,7 @@ file. After you change the OpenAPI file, restart the server.
 | `npm run lint:prose` | Wording that breaks the style guide |
 | `npm run lint:markdown` | Formatting mistakes in Markdown files |
 | `npm run lint:api` | Mistakes in the OpenAPI file, such as examples that don't match their schema |
+| `npm run test:examples` | Code examples that no longer work with the API |
 | `npm run build` | Broken links and pages that can't be built |
 
 ## Style

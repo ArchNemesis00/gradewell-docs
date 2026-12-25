@@ -7,11 +7,13 @@
     "build": "npm run gen:api && docusaurus build",
     "serve": "docusaurus serve",
     "gen:api": "docusaurus clean-api-docs all && docusaurus gen-api-docs all",
+    "mock": "prism mock -p 4010 openapi/gradewell.yaml",
     "lint:api": "redocly lint gradewell",
     "lint:markdown": "markdownlint-cli2",
     "lint:prose": "vale sync && vale docs README.md CONTRIBUTING.md",
+    "test:examples": "node scripts/test-examples.mjs",
     "typecheck": "tsc",
-    "check": "npm run lint:markdown && npm run lint:prose && npm run lint:api && npm run build && npm run typecheck"
+    "check": "npm run lint:markdown && npm run lint:prose && npm run lint:api && npm run test:examples && npm run build && npm run typecheck"
   },
   "dependencies": {
     "@docusaurus/core": "3.10.2",
@@ -24,6 +26,7 @@
     "docusaurus-plugin-sass": "^0.2.7",
     "docusaurus-theme-openapi-docs": "^5.3.0",
     "prism-react-renderer": "^2.3.0",
+    "raw-loader": "^4.0.2",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "sass": "^1.109.0"
@@ -33,6 +36,7 @@
     "@docusaurus/tsconfig": "3.10.2",
     "@docusaurus/types": "3.10.2",
     "@redocly/cli": "^2.99.0",
+    "@stoplight/prism-cli": "^5.16.0",
     "@types/react": "^19.0.0",
     "@vvago/vale": "^3.25.1",
     "markdownlint-cli2": "^0.25.0",

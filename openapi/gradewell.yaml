@@ -13,7 +13,7 @@ info:
     :::note
 
     Gradewell is a fictional product. The server address uses the reserved `.example` domain, so
-    requests to it don't work.
+    requests to it don't work. To try the API, run the [mock server](/quickstart#before-you-begin).
 
     :::
   license:

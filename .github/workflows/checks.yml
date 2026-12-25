@@ -50,6 +50,22 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run lint:api
 
+  examples:
+    name: Code examples
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: npm ci --ignore-scripts
+      - run: pip install -r examples/requirements.txt
+      - run: npm run test:examples
+
   build:
     name: Site build and links
     runs-on: ubuntu-latest
