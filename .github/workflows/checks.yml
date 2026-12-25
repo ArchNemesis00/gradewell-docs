@@ -60,5 +60,6 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci --ignore-scripts
-      - run: npm run typecheck
       - run: npm run build
+      # The type check needs the API sidebar, which the build generates.
+      - run: npm run typecheck
