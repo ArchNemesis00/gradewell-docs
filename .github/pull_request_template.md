@@ -9,4 +9,5 @@
 ## Checklist
 
 - [ ] I ran `npm run check`
+- [ ] New code examples are in `examples/` and have a test
 - [ ] API changes are in `openapi/gradewell.yaml`

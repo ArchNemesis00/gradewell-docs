@@ -8,7 +8,7 @@ const sidebars: SidebarsConfig = {
       type: 'category',
       label: 'Get started',
       collapsed: false,
-      items: ['authentication', 'concepts'],
+      items: ['quickstart', 'authentication', 'concepts'],
     },
     {
       type: 'category',

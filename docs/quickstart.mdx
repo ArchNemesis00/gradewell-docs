@@ -1,0 +1,165 @@
+---
+title: Quickstart
+description: Create a dataset, score two answers, and find out why one of them failed.
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import Snippet from '@site/src/components/Snippet';
+import python from '!!raw-loader!@site/examples/quickstart.py';
+import shell from '!!raw-loader!@site/examples/quickstart.sh';
+
+In this quickstart, you test an AI assistant for an online store. You store two customer questions,
+score the answers that the assistant gave, and find out why one of them failed.
+
+## Before you begin
+
+You need curl, or Python 3.10 or later with the `requests` package.
+
+Gradewell is a fictional product, so its server doesn't exist. To follow along, run the mock
+server, a program that gives realistic example responses on your own computer. It needs Git and
+[Node.js](https://nodejs.org/) 22.19 or later.
+
+1. Download the project and start the mock server:
+
+   ```bash
+   git clone https://github.com/ArchNemesis00/gradewell-docs.git
+   cd gradewell-docs
+   npm ci
+   npm run mock
+   ```
+
+2. In a second terminal, set the server address and an API key. The mock server accepts any key.
+
+   <Tabs groupId="os">
+   <TabItem value="unix" label="macOS, Linux, or Git Bash">
+
+   ```bash
+   export GRADEWELL_BASE_URL="http://127.0.0.1:4010"
+   export GRADEWELL_API_KEY="test-key"
+   ```
+
+   </TabItem>
+   <TabItem value="powershell" label="Windows PowerShell">
+
+   ```powershell
+   $env:GRADEWELL_BASE_URL = "http://127.0.0.1:4010"
+   $env:GRADEWELL_API_KEY = "test-key"
+   ```
+
+   </TabItem>
+   </Tabs>
+
+The curl commands are written for Bash. In PowerShell, use the Python version.
+
+## Step 1: Set up your client
+
+Both versions read the server address and the key from the environment, so the key stays out of your
+code.
+
+<Tabs groupId="language">
+<TabItem value="python" label="Python">
+<Snippet source={python} region="setup" language="python" />
+</TabItem>
+<TabItem value="curl" label="curl">
+<Snippet source={shell} region="setup" language="bash" />
+</TabItem>
+</Tabs>
+
+## Step 2: Create a dataset
+
+A dataset holds the questions for one app or feature.
+
+<Tabs groupId="language">
+<TabItem value="python" label="Python">
+<Snippet source={python} region="create-dataset" language="python" />
+</TabItem>
+<TabItem value="curl" label="curl">
+<Snippet source={shell} region="create-dataset" language="bash" />
+</TabItem>
+</Tabs>
+
+The response contains the dataset ID, which starts with `ds_`. You need it in the next step.
+
+## Step 3: Add test cases
+
+Each test case has a question (`input`) and a correct answer to compare with (`expected_output`).
+
+<Tabs groupId="language">
+<TabItem value="python" label="Python">
+<Snippet source={python} region="add-test-cases" language="python" />
+</TabItem>
+<TabItem value="curl" label="curl">
+
+With a real server, replace `ds_7Kq2mXvB` with your dataset ID.
+
+<Snippet source={shell} region="add-test-cases" language="bash" />
+</TabItem>
+</Tabs>
+
+The response contains an ID for each test case, in the order you sent them.
+
+## Step 4: Score the answers
+
+Start a run with the answers that the assistant gave. This run uses two metrics:
+
+- `correctness` compares the answer with the expected answer
+- `relevance` checks whether the answer is about the question
+
+The `threshold` is the lowest score that counts as a pass.
+
+<Tabs groupId="language">
+<TabItem value="python" label="Python">
+<Snippet source={python} region="start-run" language="python" />
+</TabItem>
+<TabItem value="curl" label="curl">
+
+With a real server, replace the dataset ID and the test case IDs with your own.
+
+<Snippet source={shell} region="start-run" language="bash" />
+</TabItem>
+</Tabs>
+
+Scoring happens in the background, so the status of the new run is `queued`.
+
+## Step 5: Wait for the run to finish
+
+Check the run every 5 seconds until its status is `completed` or `failed`.
+
+<Tabs groupId="language">
+<TabItem value="python" label="Python">
+<Snippet source={python} region="wait" language="python" />
+</TabItem>
+<TabItem value="curl" label="curl">
+
+With a real server, replace `run_5Hc8vTqN` with your run ID. Repeat the command until the status
+changes.
+
+<Snippet source={shell} region="wait" language="bash" />
+</TabItem>
+</Tabs>
+
+One of the two answers passed.
+
+## Step 6: Find out what failed
+
+Get only the results that didn't pass:
+
+<Tabs groupId="language">
+<TabItem value="python" label="Python">
+<Snippet source={python} region="failed-results" language="python" />
+</TabItem>
+<TabItem value="curl" label="curl">
+<Snippet source={shell} region="failed-results" language="bash" />
+</TabItem>
+</Tabs>
+
+The Python version prints:
+
+```text
+Failed: We currently ship only within the EU.
+  correctness 0.1: The answer says that delivery to Norway isn't available. The expected answer says that it is.
+```
+
+The answer is relevant, because it's about delivery. But it's wrong, so the assistant probably uses
+an outdated source.
