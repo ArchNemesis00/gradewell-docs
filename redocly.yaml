@@ -1,0 +1,15 @@
+apis:
+  gradewell:
+    root: openapi/gradewell.yaml
+
+extends:
+  - recommended
+
+rules:
+  operation-description: error
+  parameter-description: error
+  tag-description: error
+  no-invalid-media-type-examples: error
+  no-invalid-schema-examples: error
+  # The fictional server uses the reserved .example domain on purpose.
+  no-server-example.com: off

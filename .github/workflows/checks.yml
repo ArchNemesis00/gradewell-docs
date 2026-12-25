@@ -38,6 +38,18 @@ jobs:
       - run: npm run lint:markdown
       - run: npm run lint:prose
 
+  api:
+    name: OpenAPI file
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run lint:api
+
   build:
     name: Site build and links
     runs-on: ubuntu-latest

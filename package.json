@@ -3,13 +3,15 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "start": "docusaurus start",
-    "build": "docusaurus build",
+    "start": "npm run gen:api && docusaurus start",
+    "build": "npm run gen:api && docusaurus build",
     "serve": "docusaurus serve",
+    "gen:api": "docusaurus clean-api-docs all && docusaurus gen-api-docs all",
+    "lint:api": "redocly lint gradewell",
     "lint:markdown": "markdownlint-cli2",
     "lint:prose": "vale sync && vale docs README.md CONTRIBUTING.md",
     "typecheck": "tsc",
-    "check": "npm run lint:markdown && npm run lint:prose && npm run build && npm run typecheck"
+    "check": "npm run lint:markdown && npm run lint:prose && npm run lint:api && npm run build && npm run typecheck"
   },
   "dependencies": {
     "@docusaurus/core": "3.10.2",
@@ -18,14 +20,19 @@
     "@easyops-cn/docusaurus-search-local": "^0.55.3",
     "@mdx-js/react": "^3.0.0",
     "clsx": "^2.0.0",
+    "docusaurus-plugin-openapi-docs": "^5.3.0",
+    "docusaurus-plugin-sass": "^0.2.7",
+    "docusaurus-theme-openapi-docs": "^5.3.0",
     "prism-react-renderer": "^2.3.0",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "sass": "^1.109.0"
   },
   "devDependencies": {
     "@docusaurus/module-type-aliases": "3.10.2",
     "@docusaurus/tsconfig": "3.10.2",
     "@docusaurus/types": "3.10.2",
+    "@redocly/cli": "^2.99.0",
     "@types/react": "^19.0.0",
     "@vvago/vale": "^3.25.1",
     "markdownlint-cli2": "^0.25.0",
