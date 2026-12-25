@@ -1,0 +1,10 @@
+Gradewell
+Docusaurus
+OpenAPI
+Redocly
+Vale
+Bash
+curl
+npm
+PowerShell
+repo

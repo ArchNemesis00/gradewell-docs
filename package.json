@@ -6,7 +6,10 @@
     "start": "docusaurus start",
     "build": "docusaurus build",
     "serve": "docusaurus serve",
-    "typecheck": "tsc"
+    "lint:markdown": "markdownlint-cli2",
+    "lint:prose": "vale sync && vale docs README.md CONTRIBUTING.md",
+    "typecheck": "tsc",
+    "check": "npm run lint:markdown && npm run lint:prose && npm run build && npm run typecheck"
   },
   "dependencies": {
     "@docusaurus/core": "3.10.2",
@@ -24,6 +27,8 @@
     "@docusaurus/tsconfig": "3.10.2",
     "@docusaurus/types": "3.10.2",
     "@types/react": "^19.0.0",
+    "@vvago/vale": "^3.25.1",
+    "markdownlint-cli2": "^0.25.0",
     "typescript": "~6.0.2"
   },
   "browserslist": {

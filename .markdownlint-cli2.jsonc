@@ -1,0 +1,15 @@
+{
+  "globs": ["docs/**/*.{md,mdx}", "*.md"],
+  "ignores": ["docs/api/**", "node_modules/**"],
+  "config": {
+    "default": true,
+    "MD013": { "line_length": 100, "tables": false, "code_blocks": false },
+    // Repeated headings are fine in different sections, such as "Added" in the changelog.
+    "MD024": { "siblings_only": true },
+    // The page title comes from the front matter.
+    "MD025": { "front_matter_title": "" },
+    "MD041": false,
+    // MDX components look like HTML.
+    "MD033": false
+  }
+}
