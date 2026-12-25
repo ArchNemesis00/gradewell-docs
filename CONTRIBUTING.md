@@ -23,7 +23,7 @@ file. After you change the OpenAPI file, restart the server.
 2. Edit the files. To find the right one, see the table in the next section.
 3. Run the checks with `npm run check`.
 4. Open a pull request and fill in the template. The same checks run on GitHub.
-5. After a review, merge the pull request.
+5. After a review, merge the pull request. The site is published automatically.
 
 ## Where things are
 
