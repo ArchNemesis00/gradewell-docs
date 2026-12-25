@@ -21,7 +21,20 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
+      - run: npm ci --ignore-scripts
+      # Vale's npm package downloads the program without signing in to GitHub. Build machines often
+      # reach the limit for such downloads, so this step uses the job's own token instead.
+      - name: Install Vale
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(node -p "require('./node_modules/@vvago/vale/package.json').version")
+          archive="vale_${version}_Linux_64-bit.tar.gz"
+          cd "$RUNNER_TEMP"
+          gh release download "v$version" --repo vale-cli/vale --pattern "$archive" --pattern "*checksums.txt"
+          grep "$archive" ./*checksums.txt | sha256sum --check
+          mkdir -p "$GITHUB_WORKSPACE/node_modules/@vvago/vale/native"
+          tar -xzf "$archive" -C "$GITHUB_WORKSPACE/node_modules/@vvago/vale/native" vale
       - run: npm run lint:markdown
       - run: npm run lint:prose
 
@@ -34,6 +47,6 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - run: npm run typecheck
       - run: npm run build
