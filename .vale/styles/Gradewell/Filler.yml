@@ -1,0 +1,11 @@
+extends: existence
+message: "Leave out '%s'. It adds nothing, and can annoy a reader who is stuck."
+level: error
+ignorecase: true
+tokens:
+  - please
+  - simply
+  - just
+  - easily
+  - obviously
+  - of course

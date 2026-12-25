@@ -1,0 +1,12 @@
+extends: substitution
+message: "Use '%s' instead of '%s'."
+level: error
+ignorecase: true
+swap:
+  data set: dataset
+  testcases?: test case
+  "click(?: on)?": select
+  api token: API key
+  access token: API key
+  evaluation run: run
+  log ?in to: sign in to
