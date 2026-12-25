@@ -1,0 +1,56 @@
+---
+title: Set up alerts
+description: Get an email when the average score of a run drops below your limit.
+---
+
+import Snippet from '@site/src/components/Snippet';
+import alerts from '!!raw-loader!@site/examples/alerts.sh';
+
+An alert watches one metric in one dataset. After each completed run, Gradewell compares the average
+score with your threshold, and sends an email if the score is lower.
+
+Alerts are useful for runs that nobody is watching, such as a nightly test of your live app.
+To block a change before its release, [test in CI](test-in-ci.mdx) instead.
+
+## Before you begin
+
+You need a dataset ID and an API key with
+[read and write access](../authentication.md#choose-the-access-level).
+
+The examples use `BASE_URL` for the server address, as in the
+[Quickstart](../quickstart.mdx#step-1-set-up-your-client).
+
+## Create an alert
+
+<Snippet source={alerts} region="create" language="bash" />
+
+The alert starts with the next completed run. It doesn't check earlier runs.
+
+:::tip
+
+An alert compares the **average** score of a run, while the threshold in a run applies to
+**each** answer. Set the alert a little below your usual average, so that small differences between
+runs don't send an email.
+
+:::
+
+## See your alerts
+
+<Snippet source={alerts} region="list" language="bash" />
+
+## Change or delete an alert
+
+You can't change an existing alert. Create a new one with the values you want, and then delete the
+old one:
+
+<Snippet source={alerts} region="delete" language="bash" />
+
+If the alert was deleted, the API returns the status code 204 and no content.
+
+## If you don't get an email
+
+1. Check that the run has the status `completed`. Runs that failed don't trigger alerts.
+2. Check that the run used the same metric as the alert.
+3. Compare the average score in the run's `summary` with the threshold. A score equal to the
+   threshold doesn't trigger the alert.
+4. Check the email address in the list of alerts, and look in your spam folder.

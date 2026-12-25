@@ -1,0 +1,89 @@
+---
+title: Test answer quality in CI
+sidebar_label: Test in CI
+description: Score your AI app on every pull request, and block changes that lower its quality.
+---
+
+import Snippet from '@site/src/components/Snippet';
+import gate from '!!raw-loader!@site/examples/ci_gate.py';
+
+A small change to a prompt can break answers that used to be correct. In this guide, you add a check
+to GitHub Actions that scores your app on every pull request, and fails when too many
+answers are wrong.
+
+## Before you begin
+
+You need:
+
+- A dataset with test cases that have an `expected_output`. To create one, follow the
+  [Quickstart](../quickstart.mdx).
+- An API key with [read and write access](../authentication.md#choose-the-access-level).
+- A GitHub repository with the code of your AI app.
+
+## Step 1: Add the script
+
+1. Save this script in your repository as `ci_gate.py`:
+
+   <Snippet source={gate} language="python" title="ci_gate.py" />
+
+2. Replace the body of `ask_assistant` with a call to your own app.
+
+The script gets every question in the dataset, asks your app, and starts a run with the
+answers. If the pass rate is below the minimum, it exits with an error, which makes the check fail.
+
+A run accepts up to 500 answers. If your dataset is larger, split the answers into several runs.
+
+## Step 2: Store your API key
+
+1. In your GitHub repository, go to **Settings** > **Secrets and variables** > **Actions**.
+2. Select **New repository secret**.
+3. Enter `GRADEWELL_API_KEY` as the name and your key as the value.
+4. Select **Add secret**.
+
+## Step 3: Add the workflow
+
+Save this file in your repository. Replace `ds_7Kq2mXvB` with your dataset ID.
+
+```yaml title=".github/workflows/answer-quality.yml"
+name: Answer quality
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install requests
+      - run: python ci_gate.py
+        env:
+          GRADEWELL_API_KEY: ${{ secrets.GRADEWELL_API_KEY }}
+          GRADEWELL_DATASET_ID: ds_7Kq2mXvB
+          MIN_PASS_RATE: "0.9"
+```
+
+## Step 4: Check that it works
+
+Open a pull request. The **Answer quality** check appears on the pull request, and its log ends with
+a line like this:
+
+```text
+Pass rate: 94%. Minimum: 90%.
+```
+
+To stop people from merging when the check fails, make it a required check in the branch protection
+settings of your repository.
+
+## If the check fails
+
+- **`Quality is too low.`** The pass rate is below `MIN_PASS_RATE`. To see which answers failed and
+  why, use [List results](/api/list-results) with `passed=false`.
+- **`401 Client Error`** The API key is missing or not valid. GitHub doesn't share secrets with pull
+  requests from forks, so the check can't pass there.
+- **`429 Client Error`** You sent too many requests. See
+  [Rate limit](../limits-and-pagination.md#rate-limit).

@@ -10,11 +10,26 @@ const env = {
   ...process.env,
   GRADEWELL_BASE_URL: BASE_URL,
   GRADEWELL_API_KEY: 'test-key',
+  GRADEWELL_DATASET_ID: 'ds_7Kq2mXvB',
 };
 
 const tests = [
   {name: 'quickstart.py', command: [python, 'examples/quickstart.py'], prints: 'Passed: 1 of 2'},
   {name: 'quickstart.sh', command: ['bash', 'examples/quickstart.sh'], prints: '"passed":false'},
+  {name: 'alerts.sh', command: ['bash', 'examples/alerts.sh'], prints: 'al_2Wd6kGjP'},
+  {
+    name: 'ci_gate.py accepts a pass rate above the minimum',
+    command: [python, 'examples/ci_gate.py'],
+    env: {MIN_PASS_RATE: '0.5'},
+    prints: 'Pass rate: 50%. Minimum: 50%.',
+  },
+  {
+    name: 'ci_gate.py fails when the pass rate is too low',
+    command: [python, 'examples/ci_gate.py'],
+    env: {MIN_PASS_RATE: '0.9'},
+    exitCode: 1,
+    prints: 'Quality is too low.',
+  },
 ];
 
 function run([command, ...args], extraEnv = {}) {
