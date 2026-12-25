@@ -44,4 +44,5 @@ To get the whole list:
 GET /v1/datasets?limit=50&cursor=YOUR_CURSOR HTTP/1.1
 ```
 
-Don't build or change cursors yourself, because their format can change.
+Don't build or change cursors yourself, because their format can change. For a complete example in
+Python, see `get_test_cases` in [Test answer quality in CI](guides/test-in-ci.mdx#step-1-add-the-script).

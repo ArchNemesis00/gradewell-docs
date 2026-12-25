@@ -71,7 +71,7 @@ A metric in the run needs a field that a test case doesn't have. For example, `c
 `expected_output`.
 
 **To fix it:** Leave out the answers for the test cases in the `errors` list, or use a different
-metric.
+metric. See [Compare the metrics](guides/choose-metrics.md#compare-the-metrics).
 
 ### `rate_limited`
 

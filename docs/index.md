@@ -23,3 +23,14 @@ Use it to:
 4. You read the **results**, and fix the prompts or sources behind the answers that failed.
 
 For more about these terms, see [Core concepts](concepts.md).
+
+## Where to start
+
+| To | Go to |
+| --- | --- |
+| Score your first answers | [Quickstart](quickstart.mdx) |
+| Decide what to measure | [Choose metrics and thresholds](guides/choose-metrics.md) |
+| Test every code change | [Test answer quality in CI](guides/test-in-ci.mdx) |
+| Get an email about problems | [Set up alerts](guides/set-up-alerts.mdx) |
+| Look up an endpoint | [API reference](/api/gradewell-api) |
+| Understand an error | [Errors](errors.md) |
